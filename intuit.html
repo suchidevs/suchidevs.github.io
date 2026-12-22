@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Suchi | Art Director</title>
     <link rel="icon" type="image/svg+xml" href="portfolioassets/Favicon1.svg">
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body class="subpage">
 
@@ -39,43 +39,49 @@
     <!-- MAIN CONTENT (Text on top, all four videos below) -->
     <main class="design-main">
 
-        <div class="design-intro">
-            <div class="design-heading">
-                <h1 class="film-title">INTUIT</h1>
-                <p>Content Creation, Art Direction, Idea Generation</p>
-            </div>
+        <div class="brand-hero">
+            <img src="portfolioassets/BigBoyzStuff/Intuit/intuit-hero.jpg" class="brand-hero-image" alt="Creator Nylah Akua by a canal lined with colorful houses">
+            <h1><img src="portfolioassets/BigBoyzStuff/Logos/intuit-white.svg" alt="Intuit"></h1>
+        </div>
+
+        <div class="design-intro brand-intro">
             <p class="design-lead">For Intuit’s social campaign, our team at Laundry Service produced a <span class="nowrap">highly-engaging</span>, creator-led video series designed to empower founders, <span class="nowrap">side-hustlers</span>, and everyday <span class="nowrap">go-getters</span> across social platforms.</p>
+            <p class="brand-role">Content Creation, Art Direction, Idea Generation</p>
         </div>
 
         <div class="intuit-grid">
             <figure>
                 <div class="tiktok-card">
-                    <video src="portfolioassets/BigBoyzStuff/Intuit/CalebThillScalingFoundersPack_Intuit.mp4" poster="portfolioassets/BigBoyzStuff/Intuit/CalebThillScalingFoundersPack_Intuit.jpg" autoplay loop muted playsinline preload="auto" aria-label="Scaling Founder Pack video"></video>
+                    <video src="portfolioassets/BigBoyzStuff/Intuit/CalebThillScalingFoundersPack_Intuit.mp4" poster="portfolioassets/BigBoyzStuff/Intuit/CalebThillScalingFoundersPack_Intuit.jpg" playsinline preload="metadata" aria-label="Scaling Founder Pack video"></video>
+                    <button class="play-button" type="button" aria-label="Play Scaling Founder Pack video"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/><path d="M19 15.5v17l14-8.5z"/></svg></button>
                 </div>
                 <figcaption>Scaling Founder Pack</figcaption>
             </figure>
             <figure>
                 <div class="tiktok-card">
-                    <video src="portfolioassets/BigBoyzStuff/Intuit/NylahAkuaGo-GetterPack_web.mp4" poster="portfolioassets/BigBoyzStuff/Intuit/NylahAkuaGo-GetterPack_web.jpg" autoplay loop muted playsinline preload="auto" aria-label="Go-Getter Pack video"></video>
+                    <video src="portfolioassets/BigBoyzStuff/Intuit/NylahAkuaGo-GetterPack_web.mp4" poster="portfolioassets/BigBoyzStuff/Intuit/NylahAkuaGo-GetterPack_web.jpg" playsinline preload="metadata" aria-label="Go-Getter Pack video"></video>
+                    <button class="play-button" type="button" aria-label="Play Go-Getter Pack video"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/><path d="M19 15.5v17l14-8.5z"/></svg></button>
                 </div>
                 <figcaption>Go-Getter Pack</figcaption>
             </figure>
             <figure>
                 <div class="tiktok-card">
-                    <video src="portfolioassets/BigBoyzStuff/Intuit/NeydaSideHustlePack_Intuit.mp4" poster="portfolioassets/BigBoyzStuff/Intuit/NeydaSideHustlePack_Intuit.jpg" autoplay loop muted playsinline preload="auto" aria-label="Side Hustle Pack video"></video>
+                    <video src="portfolioassets/BigBoyzStuff/Intuit/NeydaSideHustlePack_Intuit.mp4" poster="portfolioassets/BigBoyzStuff/Intuit/NeydaSideHustlePack_Intuit.jpg" playsinline preload="metadata" aria-label="Side Hustle Pack video"></video>
+                    <button class="play-button" type="button" aria-label="Play Side Hustle Pack video"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/><path d="M19 15.5v17l14-8.5z"/></svg></button>
                 </div>
                 <figcaption>Side Hustle Pack</figcaption>
             </figure>
             <figure>
                 <div class="tiktok-card">
-                    <video src="portfolioassets/BigBoyzStuff/Intuit/TreBounceBackPack_Intuit.mp4" poster="portfolioassets/BigBoyzStuff/Intuit/TreBounceBackPack_Intuit.jpg" autoplay loop muted playsinline preload="auto" aria-label="Bounce Back Pack video"></video>
+                    <video src="portfolioassets/BigBoyzStuff/Intuit/TreBounceBackPack_Intuit.mp4" poster="portfolioassets/BigBoyzStuff/Intuit/TreBounceBackPack_Intuit.jpg" playsinline preload="metadata" aria-label="Bounce Back Pack video"></video>
+                    <button class="play-button" type="button" aria-label="Play Bounce Back Pack video"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/><path d="M19 15.5v17l14-8.5z"/></svg></button>
                 </div>
                 <figcaption>Bounce Back Pack</figcaption>
             </figure>
         </div>
 
         <div class="android-nda intuit-more">
-            <p>Click a video for sound. <a href="https://www.tiktok.com/@intuitofficial?_r=1&_t=ZT-99F2BAvO8ly" target="_blank" class="nda-link">Click here for more.</a></p>
+            <p><a href="https://www.tiktok.com/@intuitofficial?_r=1&_t=ZT-99F2BAvO8ly" target="_blank" class="nda-link">Click here for more.</a></p>
         </div>
 
     </main>
@@ -113,39 +119,22 @@
         });
     }
 
-    // 2. TikTok Click-to-Play Logic
-    const tiktokVideos = document.querySelectorAll('.tiktok-card video');
+    // 2. Play buttons: one video plays at a time, click it to pause
+    const cards = document.querySelectorAll('.tiktok-card');
 
-    tiktokVideos.forEach(video => {
-        // Change the cursor to a pointer so users know they can click it!
-        video.style.cursor = 'pointer';
+    cards.forEach(card => {
+        const video = card.querySelector('video');
+        card.querySelector('.play-button').addEventListener('click', () => video.play());
+        video.addEventListener('click', () => video.pause());
 
-        video.addEventListener('click', function() {
-            // If the video is currently muted (meaning this is their first time clicking it)
-            if (this.muted) {
-                
-                // First, pause and mute all OTHER videos so audio doesn't clash
-                tiktokVideos.forEach(v => {
-                    if (v !== this) {
-                        v.muted = true;
-                        v.pause();
-                    }
-                });
-                
-                // Then, unmute this video, restart it from 0:00, and play it!
-                this.muted = false;
-                this.currentTime = 0;
-                this.play();
-                
-            } else {
-                // If it's already unmuted, clicking it again will just play/pause it like real TikTok
-                if (this.paused) {
-                    this.play();
-                } else {
-                    this.pause();
-                }
-            }
+        video.addEventListener('play', () => {
+            cards.forEach(other => { if (other !== card) other.querySelector('video').pause(); });
+            card.classList.add('playing');
         });
+        video.addEventListener('pause', () => card.classList.remove('playing'));
+
+        // When a video finishes, go back to its cover image
+        video.addEventListener('ended', () => video.load());
     });
 </script>
 
