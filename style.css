@@ -977,77 +977,31 @@ a {
 }
 
 /* ==========================================
-   INTUIT PAGE SPECIFICS (4 Vertical TikToks)
+   INTUIT PAGE (Four vertical videos, all visible)
    ========================================== */
-
-/* The container that holds the 4 phones side-by-side */
-.intuit-tiktok-feed {
-    display: flex;
-    flex-direction: row;
-    gap: 20px; /* Space between each phone */
-    
-    /* Adds a sleek scrollbar if the user is on a smaller laptop screen */
-    overflow-x: auto; 
-    padding-bottom: 20px; 
-    width: 100%;
+.intuit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
 }
 
-/* Hide the ugly default scrollbar but keep the functionality */
-.intuit-tiktok-feed::-webkit-scrollbar {
-    height: 8px;
-}
-.intuit-tiktok-feed::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.05); 
-    border-radius: 4px;
-}
-.intuit-tiktok-feed::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.2); 
-    border-radius: 4px;
-}
-
-/* The exact dimensions of a TikTok/Reels phone screen */
 .tiktok-card {
-    width: 280px; 
-    height: 498px; /* 9:16 aspect ratio */
-    border-radius: 12px; /* Smooth, modern corners */
+    aspect-ratio: 9 / 16;
+    border-radius: 8px;
     overflow: hidden;
-    flex-shrink: 0; /* Prevents the grid from squishing the videos */
-    background-color: #111; /* Sleek dark background while loading */
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5); /* Adds depth */
+    background-color: #111;
 }
 
-/* Ensures the video fills the phone card perfectly */
-.tiktok-card video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
+.design-main .tiktok-card video { width: 100%; height: 100%; object-fit: cover; }
+.design-lead .nowrap { white-space: nowrap; }
+.intuit-more { margin-top: 48px; margin-bottom: 60px; }
 
-/* Text column sizing for the Intuit layout */
-.intuit-text-col {
-    display: flex;
-    flex-direction: column;
-    width: 400px; /* Narrowed slightly so the 4 videos have more room */
-    flex-shrink: 0; 
-    gap: 20px;
-}
-
-/* ==========================================
-   INTUIT MOBILE OVERRIDES
-   ========================================== */
 @media screen and (max-width: 900px) {
-    .intuit-tiktok-feed {
-        /* On mobile, they snap to a horizontal swipeable feed! */
-        scroll-snap-type: x mandatory;
-        padding-bottom: 40px; 
-    }
-    .tiktok-card {
-        scroll-snap-align: center;
-        width: 80vw; /* Takes up most of the phone screen */
-        max-width: 350px;
-        height: auto;
-        aspect-ratio: 9/16;
-    }
+    .intuit-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media screen and (max-width: 600px) {
+    .intuit-grid { grid-template-columns: 1fr; gap: 32px; }
 }
 
 .portfolio-logo img {
