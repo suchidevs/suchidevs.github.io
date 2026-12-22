@@ -1295,3 +1295,27 @@ a {
     .design-next { margin-top: 80px; gap: 20px; }
     .design-next-title { font-size: 22px; }
 }
+
+/* ==========================================
+   LONG FORM: LOGLINES AND FESTIVAL LAURELS
+   ========================================== */
+.film-text .design-heading p { flex-shrink: 0; }
+.film-text .design-heading .film-title { margin-left: 0; }
+.film-text .film-logline { margin-top: 12px; margin-left: 4px; }
+.film-summary { display: flex; justify-content: space-between; align-items: center; gap: 56px; margin-top: 12px; }
+.film-summary .film-logline { margin-top: 0; max-width: 640px; }
+.film-laurels { display: flex; align-items: center; gap: 40px; flex-shrink: 0; }
+.film-laurels img { display: block; height: auto; }
+.laurel-main { width: 290px; }
+.laurel-second { width: 186px; }
+@media screen and (max-width: 1250px) {
+    .film-summary { flex-direction: column-reverse; align-items: flex-start; gap: 32px; margin-top: 20px; }
+    .film-laurels { margin-left: 4px; }
+}
+@media screen and (max-width: 900px) {
+    .film-text .design-heading p { margin-left: 4px; }
+    .film-summary { gap: 24px; }
+    .film-laurels { width: calc(100% - 4px); gap: 6%; }
+    .laurel-main { width: 57%; max-width: 290px; }
+    .laurel-second { width: 37%; max-width: 186px; }
+}
