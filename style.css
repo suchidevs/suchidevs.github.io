@@ -1319,3 +1319,42 @@ a {
     .laurel-main { width: 57%; max-width: 290px; }
     .laurel-second { width: 37%; max-width: 186px; }
 }
+
+/* ==========================================
+   DECK VIEWER (NETFLIX NEVER LEAVES)
+   ========================================== */
+.deck-page.design-main { padding-top: 32px; }
+.deck-page .design-intro { margin-bottom: 30px; }
+.deck-page .design-heading p { flex-shrink: 0; }
+.deck-page .design-lead { margin-top: 14px; font-size: 22px; max-width: 900px; }
+/* These widths make four 16:9 thumbnails plus gaps exactly as tall as the big slide */
+.deck { --g: 16px; display: grid; grid-template-columns: calc((100% + var(--g) / 3) * 0.8) 1fr; gap: var(--g); align-items: stretch; }
+.deck button { display: block; padding: 0; border: 0; background: none; border-radius: 8px; overflow: hidden; cursor: pointer; }
+.deck-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; }
+.design-main .deck-stage img { height: 100%; object-fit: cover; }
+.deck-thumbs { display: flex; flex-direction: column; justify-content: space-between; }
+.deck-thumb { width: 100%; aspect-ratio: 16 / 9; }
+.deck-thumb img { opacity: 0.6; transition: opacity 0.3s ease; }
+.deck-thumb:hover img { opacity: 0.85; }
+.deck-thumb[aria-current] img { opacity: 1; }
+.deck button:focus-visible { outline: 1px solid #F2F2F7; outline-offset: 3px; }
+.deck-expand { position: absolute; right: 18px; bottom: 18px; width: 20px; height: 20px; color: #F2F2F7; opacity: 0.6; transition: opacity 0.3s ease; }
+.deck-stage:hover .deck-expand { opacity: 1; }
+.deck-full { margin: auto; padding: 0; border: 0; background: none; max-width: none; max-height: none; outline: none; cursor: zoom-out; }
+.design-main .deck-full img { width: min(96vw, 94vh * 16 / 9); }
+.deck-full::backdrop { background: rgba(0, 0, 0, 0.94); }
+.deck-fade { animation: deck-fade 0.35s ease; }
+@keyframes deck-fade { from { opacity: 0.2; } }
+@media (prefers-reduced-motion: reduce) { .deck-fade { animation: none; } }
+.deck-page .design-next { margin-top: 100px; }
+@media screen and (max-width: 900px) {
+    /* Phones: the slides are already small, so show them one after another */
+    .deck-page.design-main { padding-top: 20px; }
+    .deck { display: block; }
+    .deck-stage { display: none !important; }
+    .deck-thumbs { gap: 12px; }
+    .deck-thumb { pointer-events: none; }
+    .deck-thumb img { opacity: 1; }
+    .deck-page .design-lead { font-size: 19px; }
+    .deck-page .design-next { margin-top: 70px; }
+}

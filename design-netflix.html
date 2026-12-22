@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Suchi | Art Director</title>
     <link rel="icon" type="image/svg+xml" href="portfolioassets/Favicon1.svg">
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body class="dark-theme">
 
@@ -31,7 +31,7 @@
         </nav>
     </header>
 
-    <main class="design-main">
+    <main class="design-main deck-page">
         <header class="design-intro">
             <div class="design-heading">
                 <h1 class="film-title">NETFLIX NEVER LEAVES</h1>
@@ -39,18 +39,22 @@
             </div>
             <p class="design-lead">A short film series about a Gen Z woman whose streaming habit starts acting like a clingy partner. The deck moves from warm to cold to red, the same way the story does.</p>
         </header>
-        <div class="design-row ">
-            <img src="portfolioassets/Design/netflix-concept.jpg" width="1920" height="1080" alt="Concept slide: comfort, intrusion, then control">
-        </div>
-        <div class="design-row ">
-            <img src="portfolioassets/Design/netflix-visual-overview.jpg" width="1920" height="1080" alt="Visual overview slide: style, tone and aesthetics" loading="lazy">
-        </div>
-        <div class="design-row ">
-            <img src="portfolioassets/Design/netflix-unique.jpg" width="1920" height="1080" alt="Unique slide: a fox watching a wall of televisions" loading="lazy">
-        </div>
-        <div class="design-row ">
-            <img src="portfolioassets/Design/netflix-music.jpg" width="1920" height="1080" alt="Music slide: a woman lit in red" loading="lazy">
-        </div>
+        <section class="deck" aria-label="Slides from the deck">
+            <button type="button" class="deck-stage" aria-label="View slide full screen">
+                <img src="portfolioassets/Design/netflix-concept.jpg" width="1920" height="1080" alt="Concept slide: comfort, intrusion, then control">
+                <svg class="deck-expand" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3h5v5M17 3l-6 6M8 17H3v-5M3 17l6-6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            </button>
+            <div class="deck-thumbs">
+                <button type="button" class="deck-thumb" aria-label="Show slide 1: Concept" aria-current="true"><img src="portfolioassets/Design/netflix-concept.jpg" width="1920" height="1080" alt="Concept slide: comfort, intrusion, then control"></button>
+                <button type="button" class="deck-thumb" aria-label="Show slide 2: Visual overview"><img src="portfolioassets/Design/netflix-visual-overview.jpg" width="1920" height="1080" alt="Visual overview slide: style, tone and aesthetics"></button>
+                <button type="button" class="deck-thumb" aria-label="Show slide 3: Unique"><img src="portfolioassets/Design/netflix-unique.jpg" width="1920" height="1080" alt="Unique slide: a fox watching a wall of televisions"></button>
+                <button type="button" class="deck-thumb" aria-label="Show slide 4: Music"><img src="portfolioassets/Design/netflix-music.jpg" width="1920" height="1080" alt="Music slide: a woman lit in red"></button>
+            </div>
+        </section>
+
+        <dialog class="deck-full" aria-label="Slide, full screen">
+            <img src="portfolioassets/Design/netflix-concept.jpg" alt="Concept slide: comfort, intrusion, then control">
+        </dialog>
 
         <nav class="design-next" aria-label="Design projects">
             <a href="design.html" class="nav-link">all design</a>
@@ -89,6 +93,35 @@
                 document.body.style.overflow = '';
             });
         }
+    </script>
+
+    <script>
+        // Deck viewer: pick a slide on the right, click the big one for full screen
+        const thumbs = [...document.querySelectorAll('.deck-thumb')];
+        const stage = document.querySelector('.deck-stage');
+        const full = document.querySelector('.deck-full');
+        let current = 0;
+
+        function showSlide(i) {
+            current = (i + thumbs.length) % thumbs.length;
+            const source = thumbs[current].querySelector('img');
+            thumbs.forEach((t, n) => n === current ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'));
+            [stage.querySelector('img'), full.querySelector('img')].forEach(img => {
+                img.src = source.getAttribute('src');
+                img.alt = source.alt;
+                img.classList.remove('deck-fade');
+                void img.offsetWidth;
+                img.classList.add('deck-fade');
+            });
+        }
+
+        thumbs.forEach((t, i) => t.addEventListener('click', () => showSlide(i)));
+        stage.addEventListener('click', () => full.showModal());
+        full.addEventListener('click', () => full.close());
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown' && full.open) { showSlide(current + 1); }
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' && full.open) { showSlide(current - 1); }
+        });
     </script>
 
 </body>
