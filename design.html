@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suchi | Art Director</title>
+    <link rel="icon" type="image/svg+xml" href="portfolioassets/Favicon1.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+    <header class="navigation">
+        <a href="index.html" class="portfolio-logo">
+            <img src="portfolioassets/portfolio-logo.svg" alt="Suchi Gupta Logo" style="width: 160px; height: auto;">
+        </a>
+        
+        <div class="hamburger-menu" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <nav class="items" id="nav-menu">
+            <div class="close-btn" onclick="toggleMenu()">x</div>
+            
+            <a href="index.html" class="nav-link">work</a>
+            <a href="design.html" class="nav-link active">design</a>
+            <a href="index.html#social" class="nav-link">social</a>
+            <a href="longform.html" class="nav-link">long form</a>
+            <a href="about.html" class="nav-link">about</a>
+        </nav>
+    </header>
+
+    <main class="design-tiles">
+
+        <a href="design-anabolic.html" class="preview-box design-tile">
+            <img src="portfolioassets/Design/tile-anabolic.jpg" width="640" height="1400" alt="">
+            <div class="preview-overlay"><h2 class="preview-title">ANABOLIC KITCHEN</h2></div>
+        </a>
+
+        <a href="design-netflix.html" class="preview-box design-tile">
+            <img src="portfolioassets/Design/tile-netflix.jpg" width="640" height="1400" alt="">
+            <div class="preview-overlay"><h2 class="preview-title">NETFLIX NEVER LEAVES</h2></div>
+        </a>
+
+        <a href="design-posters.html" class="preview-box design-tile">
+            <img src="portfolioassets/Design/tile-posters.jpg" width="640" height="1400" alt="">
+            <div class="preview-overlay"><h2 class="preview-title">POSTERS</h2></div>
+        </a>
+
+        <a href="design-logos.html" class="preview-box design-tile">
+            <img src="portfolioassets/Design/tile-logos.jpg" width="640" height="1400" alt="">
+            <div class="preview-overlay"><h2 class="preview-title">LOGOS</h2></div>
+        </a>
+
+    </main>
+
+    <footer class="navigation-footer">
+        <div class="social-icons">
+            <a href="https://www.linkedin.com/in/sucheta-gupta-6736a7224/" target="_blank" class="linkedin-text">linkedin</a>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Hamburger Menu Function
+        function toggleMenu() {
+            const navMenu = document.getElementById('nav-menu');
+            navMenu.classList.toggle('nav-open');
+            
+            // This stops the background website from scrolling while the menu is open
+            if (navMenu.classList.contains('nav-open')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+
+        // THE ULTRA-BULLETPROOF MENU CLOSER
+        // Automatically force-closes the menu and unlocks the screen when ANY link is clicked
+        const navLinks = document.querySelectorAll('.nav-link');
+        for (let i = 0; i < navLinks.length; i++) {
+            navLinks[i].addEventListener('click', function() {
+                const navMenu = document.getElementById('nav-menu');
+                // Force it closed rather than toggling it
+                navMenu.classList.remove('nav-open');
+                document.body.style.overflow = '';
+            });
+        }
+    </script>
+
+</body>
+</html>

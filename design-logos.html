@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suchi | Art Director</title>
+    <link rel="icon" type="image/svg+xml" href="portfolioassets/Favicon1.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+    <header class="navigation">
+        <a href="index.html" class="portfolio-logo">
+            <img src="portfolioassets/portfolio-logo.svg" alt="Suchi Gupta Logo" style="width: 160px; height: auto;">
+        </a>
+        
+        <div class="hamburger-menu" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <nav class="items" id="nav-menu">
+            <div class="close-btn" onclick="toggleMenu()">x</div>
+            
+            <a href="index.html" class="nav-link">work</a>
+            <a href="design.html" class="nav-link active">design</a>
+            <a href="index.html#social" class="nav-link">social</a>
+            <a href="longform.html" class="nav-link">long form</a>
+            <a href="about.html" class="nav-link">about</a>
+        </nav>
+    </header>
+
+    <main class="design-main">
+        <header class="design-intro">
+            <div class="film-text">
+                <h1 class="film-title">LOGOS</h1>
+                <p class="film-role">Logo Design</p>
+            </div>
+            <p class="design-desc">Two opposite moods. New Surge is loud, layered and retro. Okina Studios is quiet, sharp and gold.</p>
+        </header>
+
+        <div class="design-grid">
+            <figure class="c-1-7"><img src="portfolioassets/Design/new-surge.jpg" width="1080" height="1080" alt="New Surge logo in layered retro lettering"></figure>
+            <div class="design-note c-9-12"><h2>New Surge</h2><p>Stacked outlines shift from amber to pink to teal, so flat letters read as 3D.</p></div>
+            <figure class="c-full"><img src="portfolioassets/Design/new-surge-detail.jpg" width="930" height="430" alt="Close view of the layered lettering" loading="lazy"></figure>
+            <div class="design-note c-1-4 gap"><h2>Okina Studios</h2><p>High-contrast serif capitals, crossed by a fine script. Built for a square profile and a vertical reel.</p></div>
+            <figure class="c-5-9 gap"><img src="portfolioassets/Design/okina-studios.jpg" width="1080" height="1080" alt="Okina Studios logo, square version" loading="lazy"></figure>
+            <figure class="c-10-12 gap reel"><img src="portfolioassets/Design/okina-reel.jpg" width="900" height="1600" alt="Okina Studios logo, vertical reel version" loading="lazy"></figure>
+        </div>
+
+        <nav class="design-next" aria-label="Design projects">
+            <a href="design.html" class="nav-link">all design</a>
+            <a href="design-anabolic.html" class="design-next-title"><span>next</span>ANABOLIC KITCHEN</a>
+        </nav>
+    </main>
+
+    <footer class="navigation-footer">
+        <div class="social-icons">
+            <a href="https://www.linkedin.com/in/sucheta-gupta-6736a7224/" target="_blank" class="linkedin-text">linkedin</a>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Hamburger Menu Function
+        function toggleMenu() {
+            const navMenu = document.getElementById('nav-menu');
+            navMenu.classList.toggle('nav-open');
+            
+            // This stops the background website from scrolling while the menu is open
+            if (navMenu.classList.contains('nav-open')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+
+        // THE ULTRA-BULLETPROOF MENU CLOSER
+        // Automatically force-closes the menu and unlocks the screen when ANY link is clicked
+        const navLinks = document.querySelectorAll('.nav-link');
+        for (let i = 0; i < navLinks.length; i++) {
+            navLinks[i].addEventListener('click', function() {
+                const navMenu = document.getElementById('nav-menu');
+                // Force it closed rather than toggling it
+                navMenu.classList.remove('nav-open');
+                document.body.style.overflow = '';
+            });
+        }
+    </script>
+
+</body>
+</html>

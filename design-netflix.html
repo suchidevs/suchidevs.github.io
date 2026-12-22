@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suchi | Art Director</title>
+    <link rel="icon" type="image/svg+xml" href="portfolioassets/Favicon1.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+    <header class="navigation">
+        <a href="index.html" class="portfolio-logo">
+            <img src="portfolioassets/portfolio-logo.svg" alt="Suchi Gupta Logo" style="width: 160px; height: auto;">
+        </a>
+        
+        <div class="hamburger-menu" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <nav class="items" id="nav-menu">
+            <div class="close-btn" onclick="toggleMenu()">x</div>
+            
+            <a href="index.html" class="nav-link">work</a>
+            <a href="design.html" class="nav-link active">design</a>
+            <a href="index.html#social" class="nav-link">social</a>
+            <a href="longform.html" class="nav-link">long form</a>
+            <a href="about.html" class="nav-link">about</a>
+        </nav>
+    </header>
+
+    <main class="design-main">
+        <header class="design-intro">
+            <div class="film-text">
+                <h1 class="film-title">NETFLIX NEVER LEAVES</h1>
+                <p class="film-role">Concept, Writing &amp; Deck Design</p>
+            </div>
+            <p class="design-desc">A treatment for a short film series about a Gen Z woman whose streaming habit starts acting like a clingy partner. The deck moves from warm to cold to red, the same way the story does.</p>
+        </header>
+
+        <div class="design-grid">
+            <figure class="c-full"><img src="portfolioassets/Design/netflix-cover.jpg" width="1920" height="1080" alt="Netflix Never Leaves title slide"></figure>
+            <figure class="c-full"><img src="portfolioassets/Design/netflix-concept.jpg" width="1920" height="1080" alt="Concept slide: comfort, intrusion, then control" loading="lazy"></figure>
+            <figure class="c-full"><img src="portfolioassets/Design/netflix-visual-overview.jpg" width="1920" height="1080" alt="Visual overview slide: style, tone and aesthetics" loading="lazy"></figure>
+            <figure class="c-full"><img src="portfolioassets/Design/netflix-unique.jpg" width="1920" height="1080" alt="Unique slide: a fox watching a wall of televisions" loading="lazy"></figure>
+            <figure class="c-full"><img src="portfolioassets/Design/netflix-music.jpg" width="1920" height="1080" alt="Music slide: a woman lit in red" loading="lazy"></figure>
+        </div>
+
+        <nav class="design-next" aria-label="Design projects">
+            <a href="design.html" class="nav-link">all design</a>
+            <a href="design-posters.html" class="design-next-title"><span>next</span>POSTERS</a>
+        </nav>
+    </main>
+
+    <footer class="navigation-footer">
+        <div class="social-icons">
+            <a href="https://www.linkedin.com/in/sucheta-gupta-6736a7224/" target="_blank" class="linkedin-text">linkedin</a>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Hamburger Menu Function
+        function toggleMenu() {
+            const navMenu = document.getElementById('nav-menu');
+            navMenu.classList.toggle('nav-open');
+            
+            // This stops the background website from scrolling while the menu is open
+            if (navMenu.classList.contains('nav-open')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+
+        // THE ULTRA-BULLETPROOF MENU CLOSER
+        // Automatically force-closes the menu and unlocks the screen when ANY link is clicked
+        const navLinks = document.querySelectorAll('.nav-link');
+        for (let i = 0; i < navLinks.length; i++) {
+            navLinks[i].addEventListener('click', function() {
+                const navMenu = document.getElementById('nav-menu');
+                // Force it closed rather than toggling it
+                navMenu.classList.remove('nav-open');
+                document.body.style.overflow = '';
+            });
+        }
+    </script>
+
+</body>
+</html>
