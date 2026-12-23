@@ -1188,11 +1188,13 @@ a {
 
 /* Close-up plus its colors */
 .design-row.macro { grid-template-columns: 2fr 1fr; }
-/* Okina logo PNG on the brand green, never wider than the 1000px file so it stays sharp. The logo is centered at 50.3% / 44.5% of the file */
+/* Okina logo (vector) centered on the brand green */
 .okina-board { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 8px; background: #162717; }
-.design-main .okina-board img { position: absolute; left: 50%; top: 50%; width: 100%; max-width: 1000px; height: auto; border-radius: 0; transform: translate(-50.3%, -44.5%); }
+.okina-board img, .design-main .okina-board img { position: absolute; left: 50%; top: 50%; width: 56%; max-width: none; height: auto; border-radius: 0; transform: translate(-50%, -50%); }
 .design-row .okina-board.close { aspect-ratio: 9 / 16; }
-.design-main .okina-board.close img { width: 430%; max-width: none; transform: translate(-50.4%, -45%); }
+.design-main .okina-board.close img { width: 202%; }
+.microdrama-card.okina-board { aspect-ratio: 9 / 16; }
+.microdrama-card.okina-board img { width: 80%; height: auto; object-fit: initial; }
 
 .design-row.mockups { grid-template-columns: 1fr 1fr; }
 .design-row.mockups figure { margin: 0; min-width: 0; }
@@ -1297,7 +1299,7 @@ a {
     .design-lead { margin-top: 20px; font-size: 19px; }
     .design-row.macro, .design-row.reel-left, .design-row.posters, .design-row.mockups { grid-template-columns: 1fr; }
     .design-row.mockups { row-gap: 28px; }
-    .design-main .okina-board:not(.close) img { width: 130%; }
+    .design-main .okina-board:not(.close) img { width: 66%; }
     .design-row.three { grid-template-columns: 1fr 1fr; }
     .design-row.three > :first-child { grid-column: 1 / -1; }
     .design-swatches { grid-template-columns: repeat(4, 1fr); height: 90px; }
